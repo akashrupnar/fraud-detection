@@ -8,12 +8,12 @@ A fraud detection system built the way banks run it: **features computed from ea
 
 | | Legacy rule (amount > $200) | **LightGBM model** |
 |---|---|---|
-| Total cost to the bank (missed fraud + $5 per alert reviewed) | $118.9K | **$47.4K (−60%)** |
-| Fraud money caught (of $320.5K) | $206.4K (64%) | **$289.2K (90%)** |
-| PR-AUC (ranking quality on 0.86% fraud) | 0.14 | **0.77** |
+| Total cost to the bank (missed fraud + $5 per alert reviewed) | $118.9K | **$47.0K (−60%)** |
+| Fraud money caught (of $320.5K) | $206.4K (64%) | **$290.6K (91%)** |
+| PR-AUC (ranking quality on 0.86% fraud) | 0.14 | **0.78** |
 | Card Precision@100 (share of the 100 daily top-risk cards that are truly compromised) | 0.18 | **0.60** |
 | Hacked-terminal fraud caught | **0%** | **71%** |
-| Scoring latency per transaction (p50 / p99) | – | **0.13 ms / 0.32 ms** |
+| Scoring latency per transaction (p50 / p99) | – | **0.26 ms / 0.42 ms** |
 
 ![Recall by fraud type](reports/figures/03_recall_by_fraud_type.png)
 
@@ -49,9 +49,9 @@ The same features are computed **one transaction at a time** in [`src/online.py`
 
 | Method | PR-AUC | ROC-AUC | Card Prec@100 | Frauds caught | Alert precision | Alerts/day | **Total cost** |
 |---|---|---|---|---|---|---|---|
-| Rule: amount > $200 | 0.143 | 0.615 | 0.180 | 23.0% | 59.3% | 34 | $118.9K |
+| Rule: amount > $200 | 0.143 | 0.615 | 0.178 | 23.0% | 59.3% | 34 | $118.9K |
 | Logistic Regression | 0.689 | 0.898 | 0.567 | 76.2% | 42.8% | 154 | $59.0K |
-| **LightGBM** | **0.773** | **0.906** | **0.601** | **77.4%** | **58.5%** | 115 | **$47.4K** |
+| **LightGBM** | **0.775** | **0.906** | **0.604** | **77.9%** | **55.3%** | 122 | **$47.0K** |
 
 <p float="left">
   <img src="reports/figures/02_precision_recall.png" width="48%"/>
@@ -62,13 +62,13 @@ The same features are computed **one transaction at a time** in [`src/online.py`
   <img src="reports/figures/05_feature_importance_shap.png" width="46%"/>
 </p>
 
-**Why fewer than 80% of fraud *transactions* are caught but 90% of fraud *money* is:** the threshold is cost-driven, so the model prioritises large frauds and lets through some small ones that would cost more to review than they're worth.
+**Why fewer than 80% of fraud *transactions* are caught but 91% of fraud *money* is:** the threshold is cost-driven, so the model prioritises large frauds and lets through some small ones that would cost more to review than they're worth.
 
 ## 5. Real-time scoring
 **Live replay** ([`src/replay.py`](src/replay.py)): the 283,114 test transactions are streamed one at a time through the feature store and model, after warming up with 37 days of history.
-- Latency **0.13 ms median, 0.32 ms p99**, about **7,000 transactions/second** on one CPU core
+- Latency **0.26 ms median, 0.42 ms p99**, about **3,700 transactions/second** on one laptop CPU core
 - Streaming scores equal the batch scores exactly (max difference 0.0)
-- Alert volume averages **~103 cards/day** against a team capacity of 100 (over capacity on 15 of 28 days, by a small margin). Next step: a capacity-aware threshold.
+- Alert volume averages **~108 cards/day** against a team capacity of 100 (over capacity on 21 of 28 days). Next step: a capacity-aware threshold that caps alerts at the team's daily limit.
 
 <img src="reports/figures/07_daily_alerts.png" width="80%"/>
 
