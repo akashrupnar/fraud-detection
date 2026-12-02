@@ -1,0 +1,78 @@
+{
+  "test_period": [
+    "2018-08-29",
+    "2018-09-25"
+  ],
+  "test_transactions": 283114,
+  "test_frauds": 2426,
+  "cost_if_no_detection": 320543.95,
+  "saving_vs_rule_usd": 71908.92000000001,
+  "saving_vs_rule_pct": 60.48282013143415,
+  "models": {
+    "Rule: amount > $200": {
+      "test_pr_auc": 0.1431852153752252,
+      "test_roc_auc": 0.6145261890709809,
+      "card_precision_at_100": 0.17821428571428574,
+      "threshold": 0.5,
+      "fraud_amount_total": 320543.95,
+      "fraud_amount_caught": 206367.47,
+      "fraud_amount_missed": 114176.48000000001,
+      "alerts": 943,
+      "alerts_per_day": 33.67857142857143,
+      "review_cost": 4715.0,
+      "total_cost": 118891.48000000001,
+      "fraud_tx_recall": 0.2304204451772465,
+      "alert_precision": 0.5927889713679746,
+      "recall_by_scenario": {
+        "1": 1.0,
+        "2": 0.0006443298969072165,
+        "3": 0.5629322268326418
+      }
+    },
+    "Logistic Regression": {
+      "test_pr_auc": 0.6893143468685794,
+      "test_roc_auc": 0.8983471272378002,
+      "card_precision_at_100": 0.5667857142857143,
+      "threshold": 0.03938522662101888,
+      "fraud_amount_total": 320543.95,
+      "fraud_amount_caught": 283128.26,
+      "fraud_amount_missed": 37415.69,
+      "alerts": 4320,
+      "alerts_per_day": 154.28571428571428,
+      "review_cost": 21600.0,
+      "total_cost": 59015.69,
+      "fraud_tx_recall": 0.761747732893652,
+      "alert_precision": 0.42777777777777776,
+      "recall_by_scenario": {
+        "1": 0.7880794701986755,
+        "2": 0.708118556701031,
+        "3": 0.8713692946058091
+      }
+    },
+    "LightGBM": {
+      "test_pr_auc": 0.775105986614214,
+      "test_roc_auc": 0.9062639966411116,
+      "card_precision_at_100": 0.6039285714285715,
+      "threshold": 0.04179512560097841,
+      "fraud_amount_total": 320543.95,
+      "fraud_amount_caught": 290636.39,
+      "fraud_amount_missed": 29907.559999999998,
+      "alerts": 3415,
+      "alerts_per_day": 121.96428571428571,
+      "review_cost": 17075.0,
+      "total_cost": 46982.56,
+      "fraud_tx_recall": 0.7790601813685079,
+      "alert_precision": 0.5534407027818448,
+      "recall_by_scenario": {
+        "1": 1.0,
+        "2": 0.711340206185567,
+        "3": 0.8782849239280774
+      }
+    }
+  },
+  "lgbm_best_iteration": 283,
+  "assumptions": {
+    "review_cost_per_alert": 5.0,
+    "analyst_capacity_cards_per_day": 100
+  }
+}

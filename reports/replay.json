@@ -1,0 +1,10 @@
+{
+  "transactions_streamed": 283114,
+  "latency_ms_p50": 0.25519999996959086,
+  "latency_ms_p99": 0.42040000005272304,
+  "throughput_tx_per_sec": 3685.375137432571,
+  "max_abs_diff_stream_vs_batch": 0.0,
+  "alerts_per_day_avg": 122.0,
+  "cards_flagged_per_day_avg": 108.07142857142857,
+  "days_over_capacity": 21
+}
